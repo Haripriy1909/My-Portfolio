@@ -4,22 +4,31 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const profileImage = "/image.png";
+const profileImage = "/profile.jpg";
 const contactEmail = "haripriy.darji@gmail.com";
 
 const projects = [
   {
     number: "01",
+    title: "AI Codebase Assistant",
+    type: "RAG × LLM APPLICATION",
+    description:
+      "Ask questions about any codebase in plain language. Code is chunked and embedded, the most relevant parts are retrieved, and an LLM answers with that context.",
+    stack: ["Next.js", "JavaScript", "Python", "FastAPI", "RAG", "Embeddings"],
+    link: "https://github.com/Haripriy1909", // TODO: add the project repo link
+    featured: true,
+  },
+  {
+    number: "02",
     title: "AI Code Reviewer",
     type: "AI ENGINEERING",
     description:
       "AI-powered code review engine that turns source code into actionable feedback, improvement suggestions, and cleaner engineering decisions.",
     stack: ["React", "Node.js", "Gemini API"],
     link: "https://github.com/Haripriy1909/AI-Code-Reviewer",
-    featured: true,
   },
   {
-    number: "02",
+    number: "03",
     title: "OptiTrack",
     type: "AI × CAREER TECH",
     description:
@@ -28,7 +37,7 @@ const projects = [
     link: "https://github.com/Haripriy1909/resume-optimizer-app",
   },
   {
-    number: "03",
+    number: "04",
     title: "LiveRateX",
     type: "REAL-TIME WEB APP",
     description:
@@ -37,7 +46,7 @@ const projects = [
     link: "https://github.com/Haripriy1909/LiveRateX-Currency-Coversions",
   },
   {
-    number: "04",
+    number: "05",
     title: "Resume Analyzer",
     type: "AI PRODUCT · BUILDING",
     description:
@@ -50,6 +59,25 @@ const projects = [
 const skills = [
   [
     "01",
+    "LLMs & RAG",
+    "LLM APIs · RAG · Embeddings · Chunking · Hugging Face",
+    [
+      "LLM APIs",
+      "RAG",
+      "Embeddings",
+      "Chunking",
+      "Semantic Search",
+      "Vector Databases",
+      "Hugging Face",
+      "Transformers",
+      "LangChain",
+      "LangGraph",
+      "LlamaIndex",
+      "AI Agents",
+    ],
+  ],
+  [
+    "02",
     "AI Engineering",
     "AI APIs · Prompt workflows · AI-assisted products",
     [
@@ -61,39 +89,40 @@ const skills = [
     ],
   ],
   [
-    "02",
+    "03",
     "Frontend",
-    "React · JavaScript ES6+ · Tailwind CSS · GSAP",
+    "Next.js · React · JavaScript ES6+ · Tailwind CSS",
     [
       "HTML",
       "CSS",
       "JavaScript ES6+",
       "React.js",
+      "Next.js",
       "Redux",
       "Tailwind CSS",
       "GSAP",
     ],
   ],
   [
-    "03",
+    "04",
     "Backend",
-    "Node.js · Express · REST APIs · Python",
-    ["Node.js", "Express.js", "REST APIs", "Python", "API Integration"],
+    "Python · FastAPI · Node.js · Express · REST APIs",
+    ["Python", "FastAPI", "Pydantic", "Node.js", "Express.js", "REST APIs", "API Integration"],
   ],
   [
-    "04",
+    "05",
     "Databases",
     "MongoDB · MySQL · Mongoose",
     ["MongoDB", "MySQL", "Mongoose", "Database Design"],
   ],
   [
-    "05",
+    "06",
     "Tools",
     "Git · GitHub · Vite · VS Code · Jupyter",
     ["Git", "GitHub", "Vite", "VS Code", "Jupyter Notebook"],
   ],
   [
-    "06",
+    "07",
     "Languages",
     "JavaScript · C · Java · Python",
     ["JavaScript", "C", "Java", "Python"],
@@ -101,6 +130,7 @@ const skills = [
 ];
 
 const skillProjects = {
+  "LLMs & RAG": [["AI Codebase Assistant", "https://github.com/Haripriy1909"]],
   "AI Engineering": [
     ["Resume Analyzer", "https://github.com/Haripriy1909/Resume-Analyzer"],
   ],
@@ -156,6 +186,17 @@ const certifications = [
     type: "HACKERRANK CERTIFICATION",
     link: "https://www.hackerrank.com/certificates/iframe/e75858be1451",
     color: "cyan",
+  },
+  {
+    number: "04",
+    issuer: "NEXUS SPRING OF CODE",
+    title: "Claude AI Quiz Challenge",
+    subtitle: "Certificate of Achievement",
+    description:
+      "Awarded for successfully participating in the Claude AI Quiz Challenge, organized by NSoC in association with Adaption AI and .xyz.",
+    type: "AI CERTIFICATE",
+    link: "/certificates/claude-ai-quiz.pdf",
+    color: "orange",
   },
 
   // Add your Google × Claude badge URL here when you have it.
@@ -613,48 +654,6 @@ function App() {
         );
       });
 
-      gsap.utils.toArray(q(".project-card")).forEach((card) => {
-        const media = card.querySelector(".project-media");
-
-        const onMove = (e) => {
-          const r = card.getBoundingClientRect();
-
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-
-          gsap.to(card, {
-            rotateY: x * 5,
-            rotateX: -y * 5,
-            duration: 0.45,
-            overwrite: true,
-          });
-
-          gsap.to(media, {
-            x: x * 16,
-            y: y * 16,
-            duration: 0.45,
-            overwrite: true,
-          });
-        };
-
-        const onLeave = () => {
-          gsap.to(card, {
-            rotateY: 0,
-            rotateX: 0,
-            duration: 0.7,
-          });
-
-          gsap.to(media, {
-            x: 0,
-            y: 0,
-            duration: 0.7,
-          });
-        };
-
-        card.addEventListener("mousemove", onMove);
-        card.addEventListener("mouseleave", onLeave);
-      });
-
       const cursor = q(".cursor");
       const dot = q(".cursor-dot");
 
@@ -884,6 +883,7 @@ function App() {
                 href={`#${item}`}
                 onClick={closeMenu}
                 className="
+                  nav-link
                   border-b
                   border-zinc-100
                   py-3
@@ -933,7 +933,7 @@ function App() {
               md:hidden
             "
           >
-            <span>{darkMode ? "☀ Light Mode" : "☾ Dark Mode"}</span>
+            <span>{darkMode ? "Light Mode" : "Dark Mode"}</span>
 
             <span className="text-base">
               {darkMode ? "☀" : "☾"}
@@ -958,11 +958,18 @@ function App() {
               font-semibold
               text-violet-700
               transition
-              hover:bg-violet-100
+              cursor-pointer
+              hover:border-violet-600
+              hover:bg-violet-600
+              hover:text-white
+              active:bg-violet-700
+              active:text-white
               dark:border-violet-300/20
               dark:bg-violet-300/10
               dark:text-zinc-100
-              dark:hover:border-violet-300/40
+              dark:hover:border-violet-600
+              dark:hover:bg-violet-600
+              dark:hover:text-white
               md:hidden
             "
           >
@@ -1177,13 +1184,12 @@ function App() {
                   dark:text-zinc-500
                 "
               >
-                I design and build{" "}
+                I build{" "}
                 <strong className="text-zinc-900 dark:text-zinc-200">
-                  AI-powered products, full-stack applications, and modern
-                  digital experiences
+                  real-time, AI-powered full-stack applications
                 </strong>{" "}
-                with a strong focus on clean engineering, useful interfaces,
-                and motion.
+                with LLMs and RAG, using Next.js on the front and Python
+                with FastAPI on the back.
               </p>
 
               <div className="hero-animate mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -1380,27 +1386,35 @@ function App() {
                     </small>
                   </div>
                 ) : (
+                  <>
+                  <span className="photo-tone" />
                   <img
                     src={profileImage}
                     alt="Haripriy Darji professional portrait"
-                    className="relative z-[2] h-full w-full object-cover saturate-90 contrast-[1.03]"
+                    className="relative z-[2] h-full w-full object-cover object-top saturate-90 contrast-[1.03]"
                     onError={() => setImageError(true)}
                   />
+                  </>
                 )}
 
                 <div className="pointer-events-none absolute inset-0 z-[4] bg-gradient-to-b from-transparent via-transparent to-black/50 dark:to-black/75" />
               </div>
 
-              <span className="absolute left-[3%] top-[18%] z-[6] border border-zinc-200 bg-white/80 px-3 py-2 font-mono text-[9px] tracking-widest text-zinc-600 backdrop-blur-xl dark:border-white/10 dark:bg-black/60 dark:text-zinc-400">
-                AI
+              <span className="tech-badge absolute left-[1%] top-[16%] z-[6] flex items-center gap-2 rounded-full border border-violet-200 bg-white/90 px-3 py-2 text-[11px] font-semibold text-zinc-800 shadow-lg backdrop-blur-xl dark:border-white/15 dark:bg-black/70 dark:text-white sm:px-4 sm:text-sm">
+                <i className="h-2 w-2 rounded-full bg-violet-500" />
+                LLMs
               </span>
-
-              <span className="absolute right-[5%] top-[31%] z-[6] border border-violet-200 bg-white/80 px-3 py-2 font-mono text-[9px] tracking-widest text-violet-600 backdrop-blur-xl dark:border-white/10 dark:bg-black/60 dark:text-violet-200">
-                REACT
+              <span className="tech-badge absolute right-[1%] top-[28%] z-[6] flex items-center gap-2 rounded-full border border-violet-200 bg-white/90 px-3 py-2 text-[11px] font-semibold text-zinc-800 shadow-lg backdrop-blur-xl dark:border-white/15 dark:bg-black/70 dark:text-white sm:px-4 sm:text-sm">
+                <i className="h-2 w-2 rounded-full bg-cyan-400" />
+                RAG
               </span>
-
-              <span className="absolute bottom-[16%] left-[14%] z-[6] border border-cyan-200 bg-white/80 px-3 py-2 font-mono text-[9px] tracking-widest text-cyan-600 backdrop-blur-xl dark:border-white/10 dark:bg-black/60 dark:text-cyan-200">
-                GSAP
+              <span className="tech-badge absolute left-[2%] bottom-[24%] z-[6] flex items-center gap-2 rounded-full border border-violet-200 bg-white/90 px-3 py-2 text-[11px] font-semibold text-zinc-800 shadow-lg backdrop-blur-xl dark:border-white/15 dark:bg-black/70 dark:text-white sm:px-4 sm:text-sm">
+                <i className="h-2 w-2 rounded-full bg-fuchsia-500" />
+                Next.js
+              </span>
+              <span className="tech-badge absolute right-[2%] bottom-[12%] z-[6] flex items-center gap-2 rounded-full border border-violet-200 bg-white/90 px-3 py-2 text-[11px] font-semibold text-zinc-800 shadow-lg backdrop-blur-xl dark:border-white/15 dark:bg-black/70 dark:text-white sm:px-4 sm:text-sm">
+                <i className="h-2 w-2 rounded-full bg-emerald-400" />
+                FastAPI
               </span>
             </div>
           </div>
@@ -1428,6 +1442,10 @@ function App() {
             {[...Array(2)].flatMap((_, copy) =>
               [
                 "AI ENGINEERING",
+                "LLMs",
+                "RAG",
+                "NEXT.JS",
+                "FASTAPI",
                 "REACT",
                 "NODE.JS",
                 "GSAP MOTION",
@@ -1479,11 +1497,8 @@ function App() {
 
           <div className="grid gap-[18px] lg:grid-cols-2 [perspective:1200px]">
             {projects.map((project) => (
-              <a
+              <div
                 key={project.number}
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
                 className="project-card reveal group block overflow-hidden border border-zinc-200 bg-white shadow-[0_15px_45px_rgba(0,0,0,.05)] transition hover:border-violet-300 hover:shadow-[0_25px_70px_rgba(0,0,0,.10)] dark:border-white/10 dark:bg-[#0a0a0e] dark:shadow-none dark:hover:border-violet-300/30 dark:hover:shadow-[0_25px_70px_rgba(0,0,0,.25)]"
               >
                 <div className="project-media relative h-[220px] overflow-hidden bg-[radial-gradient(circle_at_50%_35%,rgba(167,139,250,.15),transparent_50%)] dark:bg-[radial-gradient(circle_at_50%_35%,rgba(167,139,250,.2),transparent_50%)] sm:h-[315px]">
@@ -1528,19 +1543,25 @@ function App() {
                       {project.stack.map((item) => (
                         <span
                           key={item}
-                          className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-[10px] font-semibold text-zinc-600 transition group-hover:border-violet-300 dark:border-white/10 dark:bg-transparent dark:text-zinc-400 dark:group-hover:border-violet-300/20"
+                          className="stack-chip rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-[10px] font-semibold text-zinc-600 transition group-hover:border-violet-300 dark:border-white/10 dark:bg-transparent dark:text-zinc-400 dark:group-hover:border-violet-300/20"
                         >
                           {item}
                         </span>
                       ))}
                     </div>
 
-                    <span className="grid h-10 w-10 shrink-0 place-items-center border border-zinc-200 text-violet-500 transition group-hover:rotate-45 group-hover:border-violet-300 dark:border-white/10 dark:text-violet-300 dark:group-hover:border-violet-300/40">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View source code of ${project.title}`}
+                      className="arrow-link grid h-10 w-10 shrink-0 place-items-center border border-zinc-200 text-violet-500 transition group-hover:rotate-45 group-hover:border-violet-300 dark:border-white/10 dark:text-violet-300 dark:group-hover:border-violet-300/40"
+                    >
                       <Icon name="arrow" />
-                    </span>
+                    </a>
                   </div>
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </section>
@@ -1693,7 +1714,7 @@ function App() {
             </p>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {certifications.map((certificate) => (
               <a
                 key={certificate.number}
@@ -1702,6 +1723,8 @@ function App() {
                 rel="noopener noreferrer"
                 className="
                   reveal
+                  flex
+                  flex-col
                   group
                   relative
                   overflow-hidden
@@ -1744,7 +1767,7 @@ function App() {
                   "
                 />
 
-                <div className="relative">
+                <div className="relative flex flex-1 flex-col">
                   <div className="mb-7 flex items-center justify-between">
                     <span className="font-mono text-[10px] tracking-[.16em] text-zinc-400 dark:text-zinc-600">
                       {certificate.number}
@@ -1771,11 +1794,11 @@ function App() {
                     {certificate.subtitle}
                   </p>
 
-                  <p className="mt-4 text-sm leading-7 text-zinc-600 dark:text-zinc-500">
+                  <p className="mb-7 mt-4 text-sm leading-7 text-zinc-600 dark:text-zinc-500">
                     {certificate.description}
                   </p>
 
-                  <div className="mt-7 flex items-center justify-between border-t border-zinc-100 pt-5 dark:border-white/10">
+                  <div className="mt-auto flex items-center justify-between border-t border-zinc-100 pt-5 dark:border-white/10">
                     <span className="text-[10px] font-semibold uppercase tracking-[.12em] text-zinc-400">
                       View credential
                     </span>
@@ -1899,11 +1922,14 @@ function App() {
                       </span>
                     </div>
                   ) : (
+                    <>
+                    <span className="photo-tone" />
                     <img
                       src={profileImage}
                       alt="Haripriy Darji"
                       className="aspect-[4/5] w-full object-cover object-top saturate-95 transition duration-700 hover:scale-[1.03]"
                     />
+                    </>
                   )}
 
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -1929,8 +1955,8 @@ function App() {
                   BUILD
                 </div>
 
-                <div className="absolute -left-3 bottom-10 rounded-xl border border-zinc-200 bg-white/90 px-3 py-2 font-mono text-[10px] tracking-widest text-cyan-600 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-[#0d0d13]/90 dark:text-cyan-200">
-                  SHIP
+                <div className="absolute -left-3 bottom-28 rounded-xl border border-zinc-200 bg-white/90 px-3 py-2 font-mono text-[10px] tracking-widest text-cyan-600 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-[#0d0d13]/90 dark:text-cyan-200">
+                  ✨ INNOVATE
                 </div>
               </div>
 
@@ -1948,23 +1974,21 @@ function App() {
                 </h2>
 
                 <p className="mt-7 max-w-2xl text-[1.1rem] leading-8 text-zinc-700 dark:text-zinc-300 sm:text-[1.3rem] sm:leading-9">
-                  I&apos;m an AI-powered full-stack developer focused on
-                  building useful products from the interface to the backend.
-                  I enjoy combining modern frontend motion, reliable APIs,
-                  databases, and AI capabilities into experiences that feel
-                  polished and practical.
+                  I&apos;m a full-stack developer who builds AI products end to
+                  end: responsive interfaces, reliable APIs and retrieval
+                  pipelines that give language models the right context.
                 </p>
 
                 <p className="mt-5 max-w-2xl text-[1.05rem] leading-8 text-zinc-600 dark:text-zinc-400 sm:text-[1.18rem] sm:leading-8">
-                  I&apos;m continuously strengthening my fundamentals in
-                  software engineering, DSA, system thinking, and modern AI
-                  development.
+                  I&apos;m looking forward to building with new LLMs as they
+                  arrive, going deeper into AI agents and deep learning, and
+                  shipping real-time AI software people can rely on.
                 </p>
 
                 <div className="mt-9 grid gap-3 sm:grid-cols-3">
                   {[
                     ["AI × FULL-STACK", "CORE FOCUS"],
-                    ["REACT × NODE", "PRODUCT STACK"],
+                    ["NEXT.JS × FASTAPI", "PRODUCT STACK"],
                     ["BUILD × LEARN", "WORK STYLE"],
                   ].map(([a, b]) => (
                     <div
@@ -2042,7 +2066,7 @@ function App() {
           </div>
 
           <footer className="flex min-h-[100px] flex-wrap items-center justify-between gap-5 py-7 font-mono text-sm tracking-wider text-zinc-500">
-            <span>© 2026 · FULL-STACK DEVELOPER</span>
+            <span>© 2026 · Developed by Haripriy Darji</span>
 
             <button
               onClick={openContact}
