@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const profileImage = "/profile.jpg";
+const profileImage = "/image.png";
 const contactEmail = "haripriy.darji@gmail.com";
 
 const projects = [
