@@ -195,7 +195,7 @@ const certifications = [
     description:
       "Awarded for successfully participating in the Claude AI Quiz Challenge, organized by NSoC in association with Adaption AI and .xyz.",
     type: "AI CERTIFICATE",
-    link: "/certificates/claude-ai-quiz.pdf",
+    link: "/claude certificate.pdf",
     color: "orange",
   },
 
